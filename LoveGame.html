@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Love Game - Harshika & Manoranjan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#050510;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.main-container{
+    width:100%;
+    max-width:1100px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.neon-names{
+    font-family:'Orbitron', sans-serif;
+    font-size: clamp(30px,6vw,60px);
+    color:#fff;
+    text-shadow:
+        0 0 5px #ff0080,
+        0 0 20px #ff0080,
+        0 0 40px #ff0080,
+        0 0 80px #ff0080;
+    animation: neonMove 4s linear infinite;
+}
+
+@keyframes neonMove{
+    0%{ text-shadow:0 0 5px #ff0080,0 0 40px #ff0080; }
+    50%{ text-shadow:0 0 5px #00fff7,0 0 40px #00fff7; }
+    100%{ text-shadow:0 0 5px #ff0080,0 0 40px #ff0080; }
+}
+
+.content{
+    padding:30px;
+    text-align:center;
+}
+
+/* GAME AREA */
+.game-box{
+    margin-top:30px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(0,0,0,0.5);
+    box-shadow:0 0 25px rgba(255,0,128,0.3);
+}
+
+.game-title{
+    font-size: clamp(18px,3vw,26px);
+    color:#fff;
+    margin-bottom:20px;
+}
+
+.love-button{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(45deg,#ff0080,#00fff7);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,0,128,0.5);
+    transition:0.3s;
+}
+
+.love-button:hover{
+    transform:scale(1.1);
+}
+
+.score{
+    margin-top:20px;
+    font-size:20px;
+    color:#fff;
+}
+
+.win-message{
+    margin-top:20px;
+    font-size:22px;
+    color:#00ffcc;
+    font-weight:600;
+}
+
+.footer{
+    background:#02020a;
+    color:#aaa;
+    text-align:center;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="header">
+        <div class="neon-names">Harshika ❤ Manoranjan</div>
+    </div>
+
+    <div class="content">
+
+        <h2 style="color:white">💖 Love Click Game 💖</h2>
+        <p style="color:#ccc">Click the Love Button and Fill the Love Meter!</p>
+
+        <div class="game-box">
+
+            <div class="game-title">Fill Love Meter to Win ❤️</div>
+
+            <button class="love-button" onclick="increaseLove()">
+                ❤️ Click Love ❤️
+            </button>
+
+            <div class="score">
+                Love Score: <span id="score">0</span> / 20
+            </div>
+
+            <div class="win-message" id="winMsg"></div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Neon Love Game • Harshika & Manoranjan
+    </div>
+
+</div>
+
+<script>
+
+let loveScore = 0;
+
+function increaseLove(){
+    if(loveScore < 20){
+        loveScore++;
+        document.getElementById("score").innerText = loveScore;
+
+        if(loveScore === 20){
+            document.getElementById("winMsg").innerText =
+            "💍 Proposal Success! Harshika & Manoranjan Forever ❤️";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
